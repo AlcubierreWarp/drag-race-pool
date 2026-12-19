@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drag Race S19 pool</title>
+<meta name="description" content="Rank the queens of RuPaul's Drag Race season 19 and see who calls the porkchop, the top 3 and the winner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff3d96,#23051a);--card:light-dark(#fff,#3a0c2c);--ink:light-dark(#1a0612,#fff0f7);--soft:light-dark(#7a3058,#e6a9c8);--line:light-dark(#ffd3e6,#561843);--hd:light-dark(#fff,#ff5aa8);--pink:light-dark(#e0006f,#ff5aa8);--tint:light-dark(#fff0f6,#4a1238);--gold:#ffc800;--sh:light-dark(#c10061,#0b0108)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:760px;margin:auto;padding-inline:16px}
+h2{font:800 20px/1.2 Figtree,sans-serif;margin:0 0 10px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 0 var(--sh)}
+.mut{color:var(--soft);font-weight:600}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--ink);color:var(--card);font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+input.tx{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--tint);color:var(--ink)}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 Figtree,sans-serif;color:#fff;background:hsl(var(--h) 70% 42%)}
+.lb{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:28px}
+h1{font:400 clamp(36px,8vw,52px)/1.05 Shrikhand,Georgia,serif;color:var(--hd);margin:0;text-shadow:0 3px 0 var(--sh)}
+.sub{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:800;margin:8px 0 16px}
+nav{display:flex;gap:6px;background:light-dark(#ffffff40,#ffffff14);padding:5px;border-radius:99px}
+nav a{flex:1;text-align:center;min-height:42px;display:grid;place-items:center;border-radius:99px;font-weight:800;color:var(--ink);text-decoration:none}
+nav a[aria-current=page]{background:var(--card);box-shadow:0 3px 0 var(--sh)}
+</style>
+<header>
+  <h1>Drag Race S19 Pool</h1>
+  <div class="sub"><span>Premieres Fri Jan 8, 8 pm ET</span><span id="cd"></span></div>
+  <nav><a href="#picks" data-tab="picks">My picks</a><a href="#standings" data-tab="standings">Standings</a><a href="#results" data-tab="results">Results</a></nav>
+</header>
+
+<style>
+#crown{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+.cw{background:var(--gold);color:#1a0612;border-radius:18px;padding:16px;box-shadow:0 6px 0 var(--sh)}
+.cw strong{display:block;font:400 clamp(24px,5.5vw,34px)/1.1 Shrikhand,Georgia,serif;margin-top:6px}
+.c3{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 0 var(--sh)}
+.c3 span:not(.lb){display:block;font-weight:800;line-height:1.3;margin-top:4px}
+@media(max-width:480px){#crown{grid-template-columns:minmax(0,1fr)}}
+.bar1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.bar1 input{width:min(260px,100%)}
+#st{font-weight:800;color:var(--soft);font-size:14px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);background:var(--card)}
+#list li:last-child{border-bottom:0}
+#list li.w{background:light-dark(#fff6cc,#4b3a05);border-radius:12px}
+#list li.tp{background:var(--tint)}
+#list .n{width:26px;text-align:right;font:800 17px Figtree,sans-serif;color:var(--soft)}
+#list .nm{flex:1;display:flex;flex-direction:column;line-height:1.25}
+#list .nm small{color:var(--soft)}
+.t{font:800 12px/1 Figtree,sans-serif;padding:6px 9px;border-radius:99px;white-space:nowrap}
+.t.win{background:var(--gold);color:#1a0612}.t.top{background:var(--pink);color:#fff}.t.out{background:var(--line);color:var(--ink)}
+.h{width:36px;height:44px;display:grid;place-items:center;color:var(--soft);cursor:grab;touch-action:none}
+.gh{opacity:.4}
+.mv{display:flex;flex-direction:column}.mv button{border:0;background:none;width:36px;height:22px;cursor:pointer;color:var(--soft)}
+#joincard form{display:flex;flex-wrap:wrap;gap:8px}#joincard input{flex:1 1 200px}
+.err{color:var(--pink);font-weight:800;margin:8px 0 0}
+.linkbox{font:600 13px/1.4 ui-monospace,Menlo,monospace;background:var(--tint);border-radius:10px;padding:10px;overflow-wrap:anywhere;margin:8px 0}
+</style>
+<main>
+<section id="picks">
+  <div id="joincard" class="card" hidden>
+    <h2>Join the pool</h2>
+    <form id="join"><input id="jn" class="tx" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name"><button class="btn">Join</button></form>
+    <p id="jerr" class="err" hidden></p>
+  </div>
+  <div id="crown"></div>
+  <div class="card">
+    <div class="bar1"><input id="nm" class="tx" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name in the pool"><span id="st"></span></div>
+    <ol id="list"></ol>
+  </div>
+  <div id="mylink" class="card" hidden>
+    <h2>Your private link</h2>
+    <p class="mut">Open this to edit your picks on another phone or computer. Keep it to yourself.</p>
+    <div id="mylinkv" class="linkbox"></div>
+    <button class="btn sm" data-copy="mylinkv">Copy</button>
+  </div>
+</section>
+
+<style>
+.lr{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lr:last-child{border-bottom:0}
+.rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--tint);flex:none}
+.lr.first .rk{background:var(--gold);color:#1a0612}
+.who{flex:1;display:flex;flex-direction:column;gap:3px}
+.who small{font-size:13px}
+.pts{font:400 32px/1 Shrikhand,Georgia,serif;color:var(--pink)}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:var(--pink);border-radius:99px}
+.ent{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.ent li{background:var(--tint);border-radius:99px;padding:8px 14px;font-weight:800}
+.ent li.no{opacity:.55;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--soft)}
+td.ex{background:light-dark(#c9f5dc,#0f5a33);font-weight:800}td.nr{background:light-dark(#fff1b3,#5a4a05)}
+details summary{font-weight:800;cursor:pointer;min-height:28px}
+details ul{margin:10px 0;padding-left:20px}
+</style>
+<section id="standings" hidden>
+  <div id="stand"></div>
+  <div class="card">
+    <h2>Invite friends</h2>
+    <div id="invite" class="linkbox"></div>
+    <button class="btn sm" data-copy="invite">Copy</button>
+  </div>
+  <details class="card"><summary>Scoring</summary>
+    <ul><li>Exact finishing spot: 3 pts per queen</li><li>One spot off: 1 pt</li><li>Each of your top 3 who makes the top 3: 5 pts</li><li>Correct winner: 10 pts</li><li>Correct porkchop (first out): 5 pts</li></ul>
+    <p class="mut">Picks lock at the premiere. In a double sashay, either spot counts as exact.</p>
+  </details>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:5px 14px 5px 6px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.chip.on{border-color:var(--pink);background:var(--tint);box-shadow:0 3px 0 var(--pink)}
+.chip:disabled{cursor:default}
+.acts{margin-top:14px}
+ol.out{list-style:none;padding:0;margin:0}
+ol.out li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ol.out b{width:62px;color:var(--soft)}
+.crowned{display:flex;gap:14px;align-items:center;background:var(--gold);color:#1a0612}
+.crowned strong{display:block;font:400 30px/1.1 Shrikhand,Georgia,serif}
+.crowned svg{width:48px;height:48px;flex:none}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+footer{max-width:760px;margin:24px auto 40px;padding:0 16px;font-size:13px;font-weight:600}
+</style>
+<section id="results" hidden><div id="res"></div><div id="adm"></div></section>
+</main>
+<footer>Cast as announced by MTV on December 3, 2026.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+{
+const API="https://p3ezfoohx4mnavljaxheco2l5u0ilxgl.lambda-url.ca-central-1.on.aws";
+const Q=[["aggy","Aggy Dune","Rochester, NY"],["apple","Apple Aday","Honolulu, HI"],["bea","Bea Effay","New York, NY"],["eda","Eda Mame","San Diego, CA"],["fabi","Fabi","Seattle, WA"],["julie","Julie J","Brooklyn, NY"],["lisa","Lisa Jalopy","Grand Rapids, MI"],["orusha","Orusha San Miguel","Orlando, FL"],["onya","Queen Onya","Minneapolis, MN"],["safari","Safari Kelli","Memphis, TN"],["tammy","Tammy Fay Carrington","Birmingham, AL"],["jack","The Girl Named Jack","Columbus, OH"],["trudy","Trudy Tective","Los Angeles, CA"],["vanity","Vanity Unfair","Chicago, IL"]].map(([id,name,town],i)=>({id,name,town,i}));
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const MAX=72;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ord=n=>n+((n%100>10&&n%100<14)?"th":(["th","st","nd","rd"][n%10]||"th"));
+const ini=n=>{const w=n.split(" ").filter(x=>x!=="The");return(w[0][0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase()};
+const av=q=>`<span class="av" style="--h:${(q.i*26+330)%360}">${ini(q.name)}</span>`;
+const CROWN=`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>`;
+const GRIP=`<svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></g></svg>`;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const BASE=location.origin+location.pathname;
+
+// Keys from the link, then tidy the address bar
+{
+  const u=new URL(location.href);
+  if(u.searchParams.get("k")){store.set("drp.key",u.searchParams.get("k"));u.searchParams.delete("k")}
+  if(u.searchParams.get("admin")){store.set("drp.admin",u.searchParams.get("admin"));u.searchParams.delete("admin")}
+  history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);
+}
+let myKey=store.get("drp.key"),adminKey=store.get("drp.admin");
+const kid=()=>myKey?myKey.split(".")[0]:null,ktok=()=>myKey?myKey.split(".").slice(1).join("."):null;
+
+let LOCK=Date.parse("2027-01-09T01:00:00Z"),skew=0,got=false,failed=false,isAdmin=false,sortable=null;
+let players=[],me=null,myOrder=Q.map(q=>q.id),myName="",mySaved=false,dirty=false,dragging=false,busy=false,again=false,tmr=null;
+let rounds=[],sel=new Set(),wasLocked=false,pending=false;
+const now=()=>Date.now()+skew;
+const locked=()=>now()>=LOCK;
+const norm=o=>{const s=new Set(),r=[];(Array.isArray(o)?o:[]).forEach(id=>{if(byId[id]&&!s.has(id)){s.add(id);r.push(id)}});Q.forEach(q=>{if(!s.has(q.id))r.push(q.id)});return r};
+
+async function post(path,body){
+  const r=await fetch(API+path,{method:"POST",headers:{"content-type":"text/plain"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||"Something went wrong");
+  return j;
+}
+
+function places(){
+  const m={};let left=Q.length;
+  rounds.forEach(r=>{const lo=left-r.length+1;r.forEach(id=>{m[id]={lo,hi:left}});left-=r.length});
+  const rem=Q.filter(q=>!m[q.id]);let winner=null,top3=null;
+  if(rem.length===1){winner=rem[0].id;m[winner]={lo:1,hi:1}}
+  if(rem.length<=3)top3=new Set(Q.filter(q=>!m[q.id]||m[q.id].lo<=3).map(q=>q.id));
+  return{m,rem,winner,top3};
+}
+const dist=(p,r)=>p<r.lo?r.lo-p:p>r.hi?p-r.hi:0;
+function score(o,R){
+  let pl=0,t3=0,w=0,pc=0,ex=0;
+  o.forEach((id,i)=>{const r=R.m[id];if(!r)return;const d=dist(i+1,r);if(d===0){pl+=3;ex++}else if(d===1)pl+=1});
+  if(R.top3)o.slice(0,3).forEach(id=>{if(R.top3.has(id))t3+=5});
+  if(R.winner&&o[0]===R.winner)w=10;
+  if(rounds[0]?.includes(o[13]))pc=5;
+  return{pl,t3,w,pc,ex,tot:pl+t3+w+pc};
+}
+
+function updSt(){
+  let t;
+  if(failed&&!got)t="Can't reach the pool right now";
+  else if(!got)t="Loading…";
+  else if(locked())t="Picks locked";
+  else if(!me)t="Join to save your picks";
+  else if(busy||dirty)t="Saving…";
+  else if(mySaved)t="Saved";
+  else t="Drag to rank. Saves as you go.";
+  $("#st").textContent=t;
+}
+
+function renderPicks(){
+  const L=locked(),o=myOrder,fb=!window.Sortable&&!L;
+  $("#joincard").hidden=!got||!!me||L;
+  $("#nm").hidden=!me;
+  $("#nm").disabled=L;
+  $("#mylink").hidden=!me;
+  if(me)$("#mylinkv").textContent=BASE+"?k="+myKey;
+  $("#crown").innerHTML=`<div class="cw"><span class="lb">${CROWN} ${me?"Your winner":"Winner"}</span><strong>${byId[o[0]].name}</strong></div><div class="c3"><span class="lb">Top 3</span>${o.slice(0,3).map(id=>`<span>${byId[id].name}</span>`).join("")}<span class="lb" style="margin-top:10px">Porkchop</span><span>${byId[o[13]].name}</span></div>`;
+  $("#list").innerHTML=o.map((id,i)=>{
+    const q=byId[id],p=i+1;
+    const tag=p===1?`<b class="t win">Winner</b>`:p<=3?`<b class="t top">Top 3</b>`:p===14?`<b class="t out">Porkchop</b>`:"";
+    const ctl=L?"":fb?`<span class="mv"><button data-mv="-1" aria-label="Move ${q.name} up">▲</button><button data-mv="1" aria-label="Move ${q.name} down">▼</button></span>`:`<span class="h" aria-label="Drag ${q.name}">${GRIP}</span>`;
+    return `<li data-id="${id}" class="${p===1?"w":p<=3?"tp":""}"><span class="n">${p}</span>${av(q)}<span class="nm"><strong>${q.name}</strong><small>${q.town}</small></span>${tag}${ctl}</li>`;
+  }).join("");
+  if(sortable)sortable.option("disabled",L);
+  updSt();
+}
+
+function renderStand(){
+  const el=$("#stand");
+  $("#invite").textContent=BASE;
+  if(!got){el.innerHTML="";return}
+  if(!locked()){
+    const n=players.filter(p=>p.entered).length;
+    el.innerHTML=`<div class="card"><h2>Picks reveal at the premiere</h2><p class="mut">${n} ${n===1?"entry":"entries"} in</p>${players.length?`<ul class="ent">${players.map(p=>`<li class="${p.entered?"":"no"}">${esc(p.name)}</li>`).join("")}</ul>`:""}</div>`;
+    return;
+  }
+  const R=places();
+  const rows=players.filter(p=>Array.isArray(p.order)).map(p=>{const o=norm(p.order);return{p,o,s:score(o,R)}}).sort((a,b)=>b.s.tot-a.s.tot||b.s.ex-a.s.ex);
+  if(!rows.length){el.innerHTML=`<div class="card"><h2>No picks were entered</h2></div>`;return}
+  const lead=rows.map(r=>{
+    const rk=1+rows.filter(x=>x.s.tot>r.s.tot).length;
+    return `<div class="lr${rk===1&&r.s.tot>0?" first":""}"><span class="rk">${rk}</span><div class="who"><strong>${esc(r.p.name)}</strong><small>${CROWN.replace('width="16" height="16"','width="12" height="12"')} ${byId[r.o[0]].name} · Top 3: ${r.o.slice(0,3).map(id=>byId[id].name).join(", ")} · Porkchop: ${byId[r.o[13]].name}</small><div class="bar"><i style="width:${(r.s.tot/MAX*100).toFixed(1)}%"></i></div><small class="mut">Placements ${r.s.pl} · Top 3 ${r.s.t3} · Winner ${r.s.w} · Porkchop ${r.s.pc}</small></div><span class="pts">${r.s.tot}</span></div>`;
+  }).join("");
+  const qs=[...Q].sort((a,b)=>(R.m[a.id]?.lo??0)-(R.m[b.id]?.lo??0)||a.name.localeCompare(b.name));
+  const tbl=`<div class="scroll"><table><thead><tr><th>Queen</th><th>Finish</th>${rows.map(r=>`<th>${esc(r.p.name)}</th>`).join("")}</tr></thead><tbody>${qs.map(q=>{
+    const a=R.m[q.id];
+    const fin=a?ord(a.lo)+(a.hi>a.lo?" (tie)":""):"Still in";
+    return `<tr><td>${q.name}</td><td>${fin}</td>${rows.map(r=>{const p=r.o.indexOf(q.id)+1;const c=a?(d=>d===0?"ex":d===1?"nr":"")(dist(p,a)):"";return `<td class="${c}">${ord(p)}</td>`}).join("")}</tr>`;
+  }).join("")}</tbody></table></div>`;
+  el.innerHTML=`<div class="card"><h2>Leaderboard</h2>${lead}</div><div class="card"><h2>Picks side by side</h2>${tbl}</div>`;
+}
+
+function renderRes(){
+  const R=places(),ed=isAdmin;
+  let h="";
+  if(R.winner)h+=`<div class="card crowned">${CROWN.replace('width="16" height="16"','')}<div><span class="lb">Season 19 winner</span><strong>${byId[R.winner].name}</strong></div></div>`;
+  else h+=`<div class="card"><h2>Still in <span class="mut">${R.rem.length}</span></h2><div class="chips">${R.rem.map(q=>`<button class="chip${sel.has(q.id)?" on":""}" data-q="${q.id}" aria-pressed="${sel.has(q.id)}"${ed?"":" disabled"}>${av(q)}${q.name}</button>`).join("")}</div>${ed?`<div class="acts"><button id="send" class="btn"${sel.size&&sel.size<R.rem.length&&!pending?"":" disabled"}>Sashay away${sel.size>1?` (${sel.size})`:""}</button></div>`:""}</div>`;
+  const list=rounds.map(r=>{const a=R.m[r[0]];return `<li><b>${ord(a.lo)}${r.length>1?" (tie)":""}</b><span>${r.map(id=>byId[id].name).join(" & ")}</span></li>`}).reverse().join("");
+  h+=`<div class="card"><h2>Sent home</h2>${rounds.length?`<ol class="out">${list}</ol>`:`<p class="mut">Nobody yet.</p>`}${ed&&rounds.length?`<button id="undo" class="btn ghost" style="margin-top:10px"${pending?" disabled":""}>Undo last</button>`:""}</div>`;
+  $("#res").innerHTML=h;
+  $("#adm").innerHTML=ed?`<div class="card"><h2>Players <span class="mut">${players.length}</span></h2>${players.map(p=>`<div class="pl"><span>${esc(p.name)}${p.entered?"":` <span class="mut">(no picks)</span>`}</span><button class="btn ghost sm" data-rm="${esc(p.id)}">Remove</button></div>`).join("")||`<p class="mut">Nobody yet.</p>`}</div>`:"";
+}
+
+async function load(){
+  const p=new URLSearchParams();
+  if(myKey){p.set("id",kid());p.set("t",ktok())}
+  if(adminKey)p.set("a",adminKey);
+  try{
+    const r=await fetch(API+"/state?"+p,{cache:"no-store"});
+    if(!r.ok)throw new Error();
+    const s=await r.json();
+    got=true;failed=false;
+    if(typeof s.now==="number")skew=s.now-Date.now();
+    if(typeof s.lock==="number")LOCK=s.lock;
+    isAdmin=!!s.admin;
+    if(adminKey&&!isAdmin){store.set("drp.admin",null);adminKey=null}
+    players=Array.isArray(s.players)?s.players:[];
+    rounds=Array.isArray(s.rounds)?s.rounds.map(r=>(Array.isArray(r)?r:[]).filter(id=>byId[id])).filter(r=>r.length):[];
+    sel.forEach(id=>{if(rounds.some(r=>r.includes(id)))sel.delete(id)});
+    if(myKey&&!s.me){store.set("drp.key",null);myKey=null;me=null;$("#jerr").textContent="That link isn't valid anymore. Join again.";$("#jerr").hidden=false}
+    if(s.me){
+      me=s.me;
+      if(!dirty&&!dragging&&!busy){
+        if(Array.isArray(me.order)){myOrder=norm(me.order);mySaved=true}
+        myName=me.name||"";
+        if(document.activeElement!==$("#nm"))$("#nm").value=myName;
+      }
+    }
+  }catch(e){failed=true}
+  wasLocked=locked();
+  if(!dragging)renderPicks();else updSt();
+  renderStand();renderRes();
+}
+
+async function save(){
+  if(!me||locked())return;
+  if(busy){again=true;return}
+  busy=true;updSt();
+  try{await post("/picks",{id:kid(),t:ktok(),name:myName,order:myOrder});mySaved=true;dirty=false}
+  catch(e){dirty=false;busy=false;$("#st").textContent=e.message||"Couldn't save. Try again.";return}
+  busy=false;
+  if(again){again=false;save()}else updSt();
+}
+function queueSave(){if(!me||locked())return;dirty=true;updSt();clearTimeout(tmr);tmr=setTimeout(save,500)}
+
+async function setRounds(nr){
+  const prev=rounds;rounds=nr;pending=true;renderRes();renderStand();
+  try{await post("/results",{a:adminKey,rounds:nr})}
+  catch(e){rounds=prev;alertIn("#res",e.message)}
+  pending=false;renderRes();renderStand();
+}
+function alertIn(sel,msg){const b=document.createElement("p");b.className="err";b.textContent=msg||"Couldn't save that.";$(sel).prepend(b)}
+
+const TABS=["picks","standings","results"];
+function route(){
+  let t=location.hash.slice(1);if(!TABS.includes(t))t=locked()?"standings":"picks";
+  TABS.forEach(x=>{$("#"+x).hidden=x!==t;$(`[data-tab="${x}"]`).setAttribute("aria-current",x===t?"page":"false")});
+}
+function tick(){
+  const d=LOCK-now();
+  $("#cd").textContent=d>0?(d>864e5?`Picks lock in ${Math.floor(d/864e5)}d ${Math.floor(d%864e5/36e5)}h`:`Picks lock in ${Math.floor(d/36e5)}h ${Math.floor(d%36e5/6e4)}m`):"Picks locked";
+  if(got&&!wasLocked&&d<=0){wasLocked=true;load()}
+}
+
+if(window.Sortable)sortable=new Sortable($("#list"),{handle:".h",animation:160,ghostClass:"gh",disabled:false,
+  onStart(){dragging=true},
+  onEnd(){dragging=false;myOrder=[...$("#list").children].map(li=>li.dataset.id);renderPicks();queueSave()}});
+$("#list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-mv]");if(!b||locked())return;
+  const id=b.closest("li").dataset.id,i=myOrder.indexOf(id),j=i+Number(b.dataset.mv);
+  if(j<0||j>=myOrder.length)return;
+  [myOrder[i],myOrder[j]]=[myOrder[j],myOrder[i]];renderPicks();queueSave();
+});
+$("#nm").addEventListener("input",e=>{myName=e.target.value;queueSave()});
+$("#join").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("#jn").value.trim(),btn=e.target.querySelector("button");
+  $("#jerr").hidden=true;
+  if(!name){$("#jn").focus();return}
+  btn.disabled=true;
+  try{
+    const j=await post("/join",{name});
+    myKey=j.id+"."+j.t;store.set("drp.key",myKey);
+    me={id:j.id,name:j.name,order:null};myName=j.name;$("#nm").value=myName;
+    await post("/picks",{id:j.id,t:j.t,name:j.name,order:myOrder});mySaved=true;
+    await load();
+  }catch(err){$("#jerr").textContent=err.message;$("#jerr").hidden=false}
+  btn.disabled=false;
+});
+$("#res").addEventListener("click",e=>{
+  const c=e.target.closest("[data-q]");
+  if(c){const id=c.dataset.q;sel.has(id)?sel.delete(id):sel.add(id);renderRes();return}
+  if(e.target.closest("#send")&&sel.size){const r=[...sel];sel.clear();setRounds([...rounds,r]);return}
+  if(e.target.closest("#undo")){sel.clear();setRounds(rounds.slice(0,-1))}
+});
+$("#adm").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-rm]");if(!b)return;
+  if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap to confirm";return}
+  b.disabled=true;
+  try{await post("/remove",{a:adminKey,id:b.dataset.rm});await load()}catch(err){alertIn("#adm",err.message)}
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  try{await navigator.clipboard.writeText($("#"+b.dataset.copy).textContent);b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}catch(err){}
+});
+addEventListener("hashchange",route);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!dirty&&!busy&&!dragging)load()});
+
+renderPicks();renderRes();renderStand();route();tick();
+setInterval(tick,30000);
+setInterval(()=>{if(!document.hidden&&!dirty&&!busy&&!dragging&&!pending)load()},30000);
+load().then(route);
+}
+</script>
+</body>
+</html>
