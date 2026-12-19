@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Drag Race S19 pool</title>
 <meta name="description" content="Rank the queens of RuPaul's Drag Race season 19 and see who calls the porkchop, the top 3 and the winner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#ff3d96">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="S19 Pool">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -98,7 +105,7 @@ nav a[aria-current=page]{background:var(--card);box-shadow:0 3px 0 var(--sh)}
   <div id="wkBot"></div>
   <div id="mylink" class="card" hidden>
     <h2>Your private link</h2>
-    <p class="mut">Open this to edit your picks on another phone or computer. Keep it to yourself.</p>
+    <p class="mut">Open this to edit your picks on another phone or computer. Keep it to yourself. On your phone, use Share, then Add to Home Screen.</p>
     <div id="mylinkv" class="linkbox"></div>
     <button class="btn sm" data-copy="mylinkv">Copy</button>
   </div>
@@ -183,11 +190,18 @@ const BASE=location.origin+location.pathname;
 
 {
   const u=new URL(location.href);
-  if(u.searchParams.get("k")){store.set("drp.key",u.searchParams.get("k"));u.searchParams.delete("k")}
-  if(u.searchParams.get("admin")){store.set("drp.admin",u.searchParams.get("admin"));u.searchParams.delete("admin")}
-  history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);
+  if(u.searchParams.get("k"))store.set("drp.key",u.searchParams.get("k"));
+  if(u.searchParams.get("admin"))store.set("drp.admin",u.searchParams.get("admin"));
 }
-let myKey=store.get("drp.key"),adminKey=store.get("drp.admin");
+let myKey=store.get("drp.key")||new URL(location.href).searchParams.get("k"),adminKey=store.get("drp.admin")||new URL(location.href).searchParams.get("admin");
+// Keep the keys in the address so Add to Home Screen saves a shortcut that opens as you
+function syncUrl(){
+  const u=new URL(location.href);
+  myKey?u.searchParams.set("k",myKey):u.searchParams.delete("k");
+  adminKey?u.searchParams.set("admin",adminKey):u.searchParams.delete("admin");
+  history.replaceState(null,"",u.pathname+u.search+u.hash);
+}
+syncUrl();
 const kid=()=>myKey?myKey.split(".")[0]:null,ktok=()=>myKey?myKey.split(".").slice(1).join("."):null;
 
 let LOCK=Date.parse("2027-01-09T01:00:00Z"),skew=0,got=false,failed=false,isAdmin=false,sortable=null;
@@ -355,7 +369,7 @@ async function load(){
     if(typeof s.now==="number")skew=s.now-Date.now();
     if(typeof s.lock==="number")LOCK=s.lock;
     isAdmin=!!s.admin;
-    if(adminKey&&!isAdmin){store.set("drp.admin",null);adminKey=null}
+    if(adminKey&&!isAdmin){store.set("drp.admin",null);adminKey=null;syncUrl()}
     players=Array.isArray(s.players)?s.players:[];
     const ids=x=>(Array.isArray(x)?x:[]).filter(id=>byId[id]);
     rounds=(Array.isArray(s.rounds)?s.rounds:[]).map(ids).filter(r=>r.length);
@@ -367,7 +381,7 @@ async function load(){
     mcLock=typeof s.mcLock==="number"?s.mcLock:null;
     const rem=new Set(places().rem.map(q=>q.id));
     [sel,selW,selO].forEach(S=>S.forEach(id=>{if(!rem.has(id))S.delete(id)}));
-    if(myKey&&!s.me){store.set("drp.key",null);myKey=null;me=null;$("#jerr").textContent="That link isn't valid anymore. Join again.";$("#jerr").hidden=false}
+    if(myKey&&!s.me){store.set("drp.key",null);myKey=null;me=null;syncUrl();$("#jerr").textContent="That link isn't valid anymore. Join again.";$("#jerr").hidden=false}
     if(s.me){
       me=s.me;
       if(!wkBusy){myWk=s.me.wk||{};myMc=s.me.mc||null}
@@ -457,7 +471,7 @@ $("#join").addEventListener("submit",async e=>{
   btn.disabled=true;
   try{
     const j=await post("/join",{name,drag});
-    myKey=j.id+"."+j.t;store.set("drp.key",myKey);
+    myKey=j.id+"."+j.t;store.set("drp.key",myKey);syncUrl();
     me={id:j.id,name:j.name,drag:j.drag,order:null};myName=j.name;myDrag=j.drag;$("#nm").value=myName;$("#dn").value=myDrag;
     await post("/picks",{id:j.id,t:j.t,name:j.name,drag:j.drag,order:myOrder});mySaved=true;
     await load();
