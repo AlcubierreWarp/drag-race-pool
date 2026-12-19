@@ -51,7 +51,7 @@ nav a[aria-current=page]{background:var(--card);box-shadow:0 3px 0 var(--sh)}
 .c3 span:not(.lb){display:block;font-weight:800;line-height:1.3;margin-top:4px}
 @media(max-width:480px){#crown{grid-template-columns:minmax(0,1fr)}}
 .bar1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.bar1 input{width:min(260px,100%)}
+.bar1 input{flex:1 1 150px}
 #st{font-weight:800;color:var(--soft);font-size:14px}
 #list{list-style:none;margin:0;padding:0}
 #list li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);background:var(--card)}
@@ -78,19 +78,21 @@ nav a[aria-current=page]{background:var(--card);box-shadow:0 3px 0 var(--sh)}
 .pc.home{border-color:var(--ink);background:var(--tint);box-shadow:0 3px 0 var(--ink)}
 .pc.mcon{border-color:var(--pink);background:var(--tint);box-shadow:0 3px 0 var(--pink)}
 #wst{font-size:13px}
+.tg{min-height:36px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:transparent;font:800 13px Figtree,sans-serif;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .linkbox{font:600 13px/1.4 ui-monospace,Menlo,monospace;background:var(--tint);border-radius:10px;padding:10px;overflow-wrap:anywhere;margin:8px 0}
 </style>
 <main>
 <section id="picks">
   <div id="joincard" class="card" hidden>
     <h2>Join the pool</h2>
-    <form id="join"><input id="jn" class="tx" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name"><button class="btn">Join</button></form>
+    <form id="join"><input id="jn" class="tx" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name"><input id="jd" class="tx" maxlength="40" placeholder="Drag name" autocomplete="off" aria-label="Your drag name"><button class="btn">Join</button></form>
     <p id="jerr" class="err" hidden></p>
   </div>
   <div id="wkTop"></div>
   <div id="crown"></div>
   <div class="card">
-    <div class="bar1"><input id="nm" class="tx" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name in the pool"><span id="st"></span></div>
+    <div class="bar1"><input id="nm" class="tx" maxlength="40" placeholder="Your name" autocomplete="off" aria-label="Your name"><input id="dn" class="tx" maxlength="40" placeholder="Drag name" autocomplete="off" aria-label="Your drag name"><span id="st"></span></div>
     <ol id="list"></ol>
   </div>
   <div id="wkBot"></div>
@@ -191,7 +193,9 @@ const kid=()=>myKey?myKey.split(".")[0]:null,ktok=()=>myKey?myKey.split(".").sli
 let LOCK=Date.parse("2027-01-09T01:00:00Z"),skew=0,got=false,failed=false,isAdmin=false,sortable=null;
 let players=[],me=null,myOrder=Q.map(q=>q.id),myName="",mySaved=false,dirty=false,dragging=false,busy=false,again=false,tmr=null;
 let rounds=[],weeks=[],breaks=[],mcRes=null,openEp=0,nextLock=LOCK,mcLock=null;
-let myWk={},myMc=null,wkBusy=false;
+let myWk={},myMc=null,wkBusy=false,myDrag="",showReal=store.get("drp.real")==="1";
+const disp=p=>showReal?(p.name||p.drag||"Someone"):(p.drag||p.name||"Someone");
+const toggle=()=>`<button class="tg" data-real aria-pressed="${showReal}">Real names</button>`;
 let sel=new Set(),selW=new Set(),selO=new Set(),wasLocked=false,pending=false;
 const now=()=>Date.now()+skew;
 const locked=()=>now()>=LOCK;
@@ -259,6 +263,7 @@ function renderPicks(){
   const L=locked(),o=myOrder,fb=!window.Sortable&&!L;
   $("#joincard").hidden=!got||!!me||L;
   $("#nm").hidden=!me;
+  $("#dn").hidden=!me;
   $("#mylink").hidden=!me;
   if(me)$("#mylinkv").textContent=BASE+"?k="+myKey;
   const wc=weekCard();
@@ -281,7 +286,7 @@ function renderStand(){
   if(!got){el.innerHTML="";return}
   if(!locked()){
     const n=players.filter(p=>p.entered).length;
-    el.innerHTML=`<div class="card"><h2>Picks reveal at the premiere</h2><p class="mut">${n} ${n===1?"entry":"entries"} in</p>${players.length?`<ul class="ent">${players.map(p=>`<li class="${p.entered?"":"no"}">${esc(p.name)}</li>`).join("")}</ul>`:""}</div>`;
+    el.innerHTML=`<div class="card"><div class="wkh"><h2>Picks reveal at the premiere</h2>${toggle()}</div><p class="mut">${n} ${n===1?"entry":"entries"} in</p>${players.length?`<ul class="ent">${players.map(p=>`<li class="${p.entered?"":"no"}">${esc(disp(p))}</li>`).join("")}</ul>`:""}</div>`;
     return;
   }
   const R=places();
@@ -290,7 +295,7 @@ function renderStand(){
   const top=Math.max(1,...rows.map(r=>r.s.tot));
   const lead=rows.map(r=>{
     const rk=1+rows.filter(x=>x.s.tot>r.s.tot).length,o=r.s.o,has=Array.isArray(r.p.order);
-    return `<div class="lr${rk===1&&r.s.tot>0?" first":""}"><span class="rk">${rk}</span><div class="who"><strong>${esc(r.p.name)}</strong>${has?`<small>${CROWN.replace('width="16" height="16"','width="12" height="12"')} ${byId[o[0]].name} · Top 3: ${o.slice(0,3).map(id=>byId[id].name).join(", ")} · Porkchop: ${byId[o[13]].name}</small>`:""}<div class="bar"><i style="width:${(r.s.tot/top*100).toFixed(1)}%"></i></div><small class="mut">Season ${r.s.br} · Weekly ${r.s.wk}${mcRes?` · Congeniality ${r.s.mc}`:""}</small></div><span class="pts">${r.s.tot}</span></div>`;
+    return `<div class="lr${rk===1&&r.s.tot>0?" first":""}"><span class="rk">${rk}</span><div class="who"><strong>${esc(disp(r.p))}</strong>${has?`<small>${CROWN.replace('width="16" height="16"','width="12" height="12"')} ${byId[o[0]].name} · Top 3: ${o.slice(0,3).map(id=>byId[id].name).join(", ")} · Porkchop: ${byId[o[13]].name}</small>`:""}<div class="bar"><i style="width:${(r.s.tot/top*100).toFixed(1)}%"></i></div><small class="mut">Season ${r.s.br} · Weekly ${r.s.wk}${mcRes?` · Congeniality ${r.s.mc}`:""}</small></div><span class="pts">${r.s.tot}</span></div>`;
   }).join("");
   // Latest episode whose picks are revealed
   const m=openEp-1;
@@ -299,16 +304,16 @@ function renderStand(){
     const e=weeks[m];
     const cell=(q,hit)=>q?`<td class="${e?(hit?"ex":""):""}">${short(byId[q]?.name||"?")}</td>`:`<td class="mut">-</td>`;
     const pr=players.filter(p=>p.wk&&p.wk[m]);
-    wkh=`<div class="card"><h2>Episode ${m+1} picks</h2>${pr.length?`<div class="scroll"><table><thead><tr><th>Player</th><th>Wins</th><th>Home</th></tr></thead><tbody>${pr.map(p=>{const k=p.wk[m];return `<tr><td>${esc(p.name)}</td>${cell(k.w,e&&e.w.includes(k.w))}${cell(k.o,e&&e.o.includes(k.o))}</tr>`}).join("")}</tbody></table></div>`:`<p class="mut">No weekly picks.</p>`}${e?`<p class="mut" style="margin:8px 0 0">Won: ${e.w.map(id=>byId[id].name).join(" & ")||"nobody"} · Home: ${e.o.map(id=>byId[id].name).join(" & ")||"nobody"}</p>`:""}</div>`;
+    wkh=`<div class="card"><h2>Episode ${m+1} picks</h2>${pr.length?`<div class="scroll"><table><thead><tr><th>Player</th><th>Wins</th><th>Home</th></tr></thead><tbody>${pr.map(p=>{const k=p.wk[m];return `<tr><td>${esc(disp(p))}</td>${cell(k.w,e&&e.w.includes(k.w))}${cell(k.o,e&&e.o.includes(k.o))}</tr>`}).join("")}</tbody></table></div>`:`<p class="mut">No weekly picks.</p>`}${e?`<p class="mut" style="margin:8px 0 0">Won: ${e.w.map(id=>byId[id].name).join(" & ")||"nobody"} · Home: ${e.o.map(id=>byId[id].name).join(" & ")||"nobody"}</p>`:""}</div>`;
   }
   const br=rows.filter(r=>Array.isArray(r.p.order));
   const qs=[...Q].sort((a,b)=>(R.m[a.id]?.lo??0)-(R.m[b.id]?.lo??0)||a.name.localeCompare(b.name));
-  const tbl=br.length?`<div class="card"><h2>Season picks side by side</h2><div class="scroll"><table><thead><tr><th>Queen</th><th>Finish</th>${br.map(r=>`<th>${esc(r.p.name)}</th>`).join("")}</tr></thead><tbody>${qs.map(q=>{
+  const tbl=br.length?`<div class="card"><h2>Season picks side by side</h2><div class="scroll"><table><thead><tr><th>Queen</th><th>Finish</th>${br.map(r=>`<th>${esc(disp(r.p))}</th>`).join("")}</tr></thead><tbody>${qs.map(q=>{
     const a=R.m[q.id];
     const fin=a?ord(a.lo)+(a.hi>a.lo?" (tie)":""):"Still in";
     return `<tr><td>${q.name}</td><td>${fin}</td>${br.map(r=>{const p=r.s.o.indexOf(q.id)+1;const c=a?(d=>d===0?"ex":d===1?"nr":"")(dist(p,a)):"";return `<td class="${c}">${ord(p)}</td>`}).join("")}</tr>`;
   }).join("")}</tbody></table></div></div>`:"";
-  el.innerHTML=`<div class="card"><h2>Leaderboard</h2>${lead}</div>${wkh}${tbl}`;
+  el.innerHTML=`<div class="card"><div class="wkh"><h2>Leaderboard</h2>${toggle()}</div>${lead}</div>${wkh}${tbl}`;
 }
 
 function renderRes(){
@@ -332,7 +337,7 @@ function renderRes(){
   if(ed){
     const off=breaks.includes(openEp);
     a+=`<div class="card"><h2>Schedule</h2><p class="mut">Next lock: ${fmt(nextLock)}</p><button id="weekoff" class="btn ghost sm"${dis}>${off?"Undo week off":"No episode that week"}</button></div>`;
-    a+=`<div class="card"><h2>Players <span class="mut">${players.length}</span></h2>${players.map(p=>`<div class="pl"><span>${esc(p.name)}${p.entered?"":` <span class="mut">(no picks)</span>`}</span><button class="btn ghost sm" data-rm="${esc(p.id)}">Remove</button></div>`).join("")||`<p class="mut">Nobody yet.</p>`}</div>`;
+    a+=`<div class="card"><h2>Players <span class="mut">${players.length}</span></h2>${players.map(p=>`<div class="pl"><span>${esc(p.drag||p.name)}${p.drag?` <span class="mut">${esc(p.name)}</span>`:""}${p.entered?"":` <span class="mut">(no picks)</span>`}</span><button class="btn ghost sm" data-rm="${esc(p.id)}">Remove</button></div>`).join("")||`<p class="mut">Nobody yet.</p>`}</div>`;
   }
   $("#adm").innerHTML=a;
 }
@@ -367,8 +372,9 @@ async function load(){
       if(!wkBusy){myWk=s.me.wk||{};myMc=s.me.mc||null}
       if(!dirty&&!dragging&&!busy){
         if(Array.isArray(me.order)){myOrder=norm(me.order);mySaved=true}
-        myName=me.name||"";
+        myName=me.name||"";myDrag=me.drag||"";
         if(document.activeElement!==$("#nm"))$("#nm").value=myName;
+        if(document.activeElement!==$("#dn"))$("#dn").value=myDrag;
       }
     }
   }catch(e){failed=true}
@@ -378,15 +384,15 @@ async function load(){
 }
 
 async function save(){
-  if(!me||locked())return;
+  if(!me)return;
   if(busy){again=true;return}
   busy=true;updSt();
-  try{await post("/picks",{id:kid(),t:ktok(),name:myName,order:myOrder});mySaved=true;dirty=false}
+  try{await post("/picks",{id:kid(),t:ktok(),name:myName,drag:myDrag,...(locked()?{}:{order:myOrder})});mySaved=true;dirty=false}
   catch(e){dirty=false;busy=false;$("#st").textContent=e.message||"Couldn't save. Try again.";return}
   busy=false;
   if(again){again=false;save()}else updSt();
 }
-function queueSave(){if(!me||locked())return;dirty=true;updSt();clearTimeout(tmr);tmr=setTimeout(save,500)}
+function queueSave(){if(!me)return;dirty=true;updSt();clearTimeout(tmr);tmr=setTimeout(save,500)}
 
 async function saveWeek(field,q){
   const k={...(myWk[openEp]||{})};
@@ -439,17 +445,20 @@ $("#picks").addEventListener("click",e=>{
   const m=e.target.closest("[data-mc]");if(m&&!wkBusy)saveMc(m.dataset.mc);
 });
 $("#nm").addEventListener("input",e=>{myName=e.target.value;queueSave()});
+$("#dn").addEventListener("input",e=>{myDrag=e.target.value;queueSave()});
+$("#stand").addEventListener("click",e=>{if(!e.target.closest("[data-real]"))return;showReal=!showReal;store.set("drp.real",showReal?"1":null);renderStand()});
 $("#join").addEventListener("submit",async e=>{
   e.preventDefault();
-  const name=$("#jn").value.trim(),btn=e.target.querySelector("button");
+  const name=$("#jn").value.trim(),drag=$("#jd").value.trim(),btn=e.target.querySelector("button");
   $("#jerr").hidden=true;
   if(!name){$("#jn").focus();return}
+  if(!drag){$("#jd").focus();return}
   btn.disabled=true;
   try{
-    const j=await post("/join",{name});
+    const j=await post("/join",{name,drag});
     myKey=j.id+"."+j.t;store.set("drp.key",myKey);
-    me={id:j.id,name:j.name,order:null};myName=j.name;$("#nm").value=myName;
-    await post("/picks",{id:j.id,t:j.t,name:j.name,order:myOrder});mySaved=true;
+    me={id:j.id,name:j.name,drag:j.drag,order:null};myName=j.name;myDrag=j.drag;$("#nm").value=myName;$("#dn").value=myDrag;
+    await post("/picks",{id:j.id,t:j.t,name:j.name,drag:j.drag,order:myOrder});mySaved=true;
     await load();
   }catch(err){$("#jerr").textContent=err.message;$("#jerr").hidden=false}
   btn.disabled=false;

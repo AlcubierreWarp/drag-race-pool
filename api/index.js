@@ -76,7 +76,7 @@ async function state(q) {
   const players = items.filter((i) => i.pk.startsWith("p#")).map((i) => {
     const id = i.pk.slice(2);
     return {
-      id, name: i.name, joined: i.joined,
+      id, name: i.name, drag: i.drag || "", joined: i.joined,
       entered: Array.isArray(i.order),
       order: reveal && Array.isArray(i.order) ? i.order : undefined,
       wk: weekly[id] || {},
@@ -86,20 +86,21 @@ async function state(q) {
   const ep = openEp(R.breaks);
   return out(200, {
     now: t, lock: LOCK, admin, openEp: ep, nextLock: epLock(ep, R.breaks), mcLock: mcl,
-    me: me ? { id: meId, name: me.name, order: me.order || null, wk: weekly[meId] || {}, mc: me.mc || null } : null,
+    me: me ? { id: meId, name: me.name, drag: me.drag || "", order: me.order || null, wk: weekly[meId] || {}, mc: me.mc || null } : null,
     players, rounds: R.rounds, weeks: R.weeks, breaks: R.breaks, mc: R.mc,
   });
 }
 
 async function join(b) {
   if (now() >= LOCK) return out(403, { error: "Picks are locked" });
-  const name = cleanName(b.name);
-  if (!name) return out(400, { error: "Add a name" });
+  const name = cleanName(b.name), drag = cleanName(b.drag);
+  if (!name) return out(400, { error: "Add your name" });
+  if (!drag) return out(400, { error: "Add your drag name" });
   const items = await scanAll();
   if (items.filter((i) => i.pk.startsWith("p#")).length >= MAX_PLAYERS) return out(403, { error: "The pool is full" });
   const id = randomBytes(6).toString("base64url"), t = key();
-  await db.send(new PutCommand({ TableName: TABLE, Item: { pk: "p#" + id, name, th: hash(t), joined: now() }, ConditionExpression: "attribute_not_exists(pk)" }));
-  return out(200, { id, t, name });
+  await db.send(new PutCommand({ TableName: TABLE, Item: { pk: "p#" + id, name, drag, th: hash(t), joined: now() }, ConditionExpression: "attribute_not_exists(pk)" }));
+  return out(200, { id, t, name, drag });
 }
 
 async function picks(b) {
@@ -113,10 +114,12 @@ async function picks(b) {
     if (!order) return out(400, { error: "Bad order" });
   }
   const sets = ["#n = :n", "updated = :u"], vals = { ":n": name, ":u": now() };
-  if (order) { sets.push("#o = :o"); vals[":o"] = order; }
+  const names = { "#n": "name" };
+  if (order) { sets.push("#o = :o"); vals[":o"] = order; names["#o"] = "order"; }
+  if (b.drag !== undefined) { sets.push("#d = :d"); vals[":d"] = cleanName(b.drag) || p.drag || ""; names["#d"] = "drag"; }
   await db.send(new UpdateCommand({
     TableName: TABLE, Key: { pk: p.pk }, UpdateExpression: "SET " + sets.join(", "),
-    ExpressionAttributeNames: { "#n": "name", ...(order ? { "#o": "order" } : {}) }, ExpressionAttributeValues: vals,
+    ExpressionAttributeNames: names, ExpressionAttributeValues: vals,
   }));
   return out(200, { ok: true });
 }
