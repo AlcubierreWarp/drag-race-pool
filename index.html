@@ -264,6 +264,7 @@ function renderPicks(){
   $("#joincard").hidden=!got||!!me||L;
   $("#nm").hidden=!me;
   $("#dn").hidden=!me;
+  $("#nm").disabled=L;
   $("#mylink").hidden=!me;
   if(me)$("#mylinkv").textContent=BASE+"?k="+myKey;
   const wc=weekCard();

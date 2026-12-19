@@ -106,7 +106,7 @@ async function join(b) {
 async function picks(b) {
   const p = await player(b.id, b.t);
   if (!p) return out(403, { error: "That link isn't valid" });
-  const name = cleanName(b.name) || p.name;
+  const name = now() >= LOCK ? p.name : cleanName(b.name) || p.name; // real name locks with the picks
   let order;
   if (b.order !== undefined) {
     if (now() >= LOCK) return out(403, { error: "Picks are locked" });
